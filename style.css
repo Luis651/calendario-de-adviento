@@ -1,0 +1,2153 @@
+/* ==========================================================================
+   ÁLBUM DE ADVIENTO NAVIDEÑO - ESTILOS PRINCIPALES (Skeuomorphic & Cozy)
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0f1c15;
+  --bg-festive: #13241b;
+  --crimson-dark: #581018;
+  --crimson: #841824;
+  --crimson-light: #ab2533;
+  --pine-green: #1a3c2b;
+  --pine-dark: #0f241a;
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+  --parchment: #fdf8ee;
+  --parchment-border: #e2d7c3;
+  --kraft: #c49f6d;
+  --kraft-dark: #9f7d4e;
+  --wax-red: #8f1d1d;
+  --wax-gold: #c59b27;
+  --charcoal: #2b2b2b;
+  --shadow-warm: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-inset: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+  --radius-scrapbook: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.holiday-theme {
+  font-family: 'Montserrat', sans-serif;
+  background: radial-gradient(circle at 50% 30%, #1c3527 0%, #0d1912 80%, #080f0b 100%);
+  color: var(--charcoal);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+  /* Safe areas para iPhone (Notch y Home Bar) */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, .advent-envelope, .puzzle-tile, .memory-card, .action-btn {
+  touch-action: manipulation;
+}
+
+/* Canvas de Nieve de Fondo */
+#snowCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Canvas de Confeti */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+/* ==========================================================================
+   GUIRNALDA DE LUCES NAVIDEÑAS
+   ========================================================================== */
+.fairy-lights-wire {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 20;
+  pointer-events: none;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.light {
+  width: 11px;
+  height: 16px;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  animation: twinkle 1.8s infinite ease-in-out alternate;
+}
+
+.light::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  background: #274029;
+  border-radius: 2px;
+}
+
+.light-gold {
+  background: #ffe066;
+  box-shadow: 0 0 14px #ffe066, 0 0 24px rgba(255, 224, 102, 0.6);
+  animation-delay: 0.1s;
+}
+
+.light-red {
+  background: #ff4d4d;
+  box-shadow: 0 0 14px #ff4d4d, 0 0 24px rgba(255, 77, 77, 0.6);
+  animation-delay: 0.4s;
+}
+
+.light-green {
+  background: #51cf66;
+  box-shadow: 0 0 14px #51cf66, 0 0 24px rgba(81, 207, 102, 0.6);
+  animation-delay: 0.7s;
+}
+
+.light-blue {
+  background: #69db7c;
+  box-shadow: 0 0 14px #69db7c, 0 0 24px rgba(105, 219, 124, 0.6);
+  animation-delay: 1.1s;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR
+   ========================================================================== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(14px, env(safe-area-inset-top, 14px)) max(20px, env(safe-area-inset-right, 20px)) 14px max(20px, env(safe-area-inset-left, 20px));
+  background: rgba(13, 25, 18, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.brand-names {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.brand-names .ornament {
+  color: var(--gold-primary);
+  font-size: 0.9rem;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #f7f3eb;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.action-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-primary);
+  transform: translateY(-1px);
+}
+
+.action-btn.active {
+  background: var(--gold-primary);
+  color: #1a1a1a;
+  font-weight: 600;
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.dev-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   PANEL MODO CREADOR (DEV PANEL)
+   ========================================================================== */
+.dev-panel {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  width: 320px;
+  max-width: 90vw;
+  background: #1e2d24;
+  border: 1px solid var(--gold-primary);
+  border-radius: 12px;
+  padding: 16px;
+  color: #fff;
+  z-index: 500;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  animation: slideDown 0.3s ease;
+}
+
+.dev-panel.hidden {
+  display: none;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dev-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.dev-header h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+}
+
+.close-tiny-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.dev-hint {
+  font-size: 0.78rem;
+  color: #b0c4b1;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.dev-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.dev-controls input[type="checkbox"] {
+  accent-color: var(--gold-primary);
+  width: 17px;
+  height: 17px;
+}
+
+.dev-date-sim label {
+  font-size: 0.82rem;
+  color: #ddd;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.dev-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dev-input-group span {
+  font-size: 0.85rem;
+}
+
+.dev-input-group input {
+  width: 60px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #4a6352;
+  background: #111a14;
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+}
+
+.mini-btn {
+  background: var(--gold-primary);
+  color: #1a1a1a;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mini-btn:hover {
+  background: var(--gold-light);
+}
+
+.danger-btn {
+  background: #c92a2a;
+  color: white;
+  width: 100%;
+}
+
+.danger-btn:hover {
+  background: #e03131;
+}
+
+/* ==========================================================================
+   VIEWPORT PRINCIPAL
+   ========================================================================== */
+.album-viewport {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==========================================================================
+   1. PORTADA DEL ÁLBUM (3D Realista)
+   ========================================================================== */
+.album-cover-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 10px;
+  perspective: 1400px;
+}
+
+.album-cover-wrapper.hidden {
+  display: none;
+}
+
+.album-book-3d {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  min-height: 660px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.15);
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 660px;
+  background: linear-gradient(135deg, #741724 0%, #4a0d16 60%, #30080e 100%);
+  border-radius: 18px;
+  border: 3px solid rgba(212, 175, 55, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 30px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* Textura sutil de terciopelo/cuero */
+.cover-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 0);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+.cover-gold-border {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  border: 2px dashed rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Lazo Navideño */
+.ribbon-vertical {
+  position: absolute;
+  top: 0;
+  left: 60px;
+  width: 38px;
+  height: 100%;
+  background: linear-gradient(90deg, #9b1d28 0%, #d8313f 50%, #83151f 100%);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.ribbon-vertical::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  border-left: 2px dashed rgba(255, 235, 150, 0.5);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cover-pine-decor {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+}
+
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.1rem;
+  color: var(--gold-light);
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.cover-couple {
+  font-family: 'Caveat', cursive;
+  font-size: 2.8rem;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.7);
+  transform: rotate(-3deg);
+  margin-top: -6px;
+}
+
+/* Sello de Lacre Central */
+.cover-wax-badge {
+  width: 100px;
+  height: 100px;
+  margin: 10px 0;
+  background: radial-gradient(circle at 35% 35%, #ba2525, #6a1010 80%, #460909);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+.cover-wax-badge::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 3px solid rgba(139, 0, 0, 0.6);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+}
+
+.seal-inner {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.cover-subtitle {
+  font-size: 0.92rem;
+  color: #f7e6cc;
+  max-width: 360px;
+  line-height: 1.5;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* Botón Abrir Álbum */
+.open-book-btn {
+  position: relative;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #d4af37 0%, #b89328 100%);
+  color: #1a1a1a;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 25px var(--gold-glow);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.open-book-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 35px rgba(212, 175, 55, 0.6);
+  background: linear-gradient(135deg, #f5d76e 0%, #d4af37 100%);
+}
+
+.open-book-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   2. PÁGINAS INTERIORES DEL ÁLBUM (Scrapbook)
+   ========================================================================== */
+.album-pages-wrapper {
+  width: 100%;
+  animation: fadeIn 0.7s ease;
+}
+
+.album-pages-wrapper.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scrapbook-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background: rgba(18, 33, 24, 0.75);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.text-link-btn:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.progress-pill {
+  color: #f7f3ea;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-progress-track {
+  width: 110px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mini-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d4af37, #ffe066);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.page-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-turn-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.page-turn-btn:hover, .page-turn-btn.active {
+  background: var(--gold-primary);
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.page-divider {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* El Libro Abierto (Spread con 2 páginas) */
+.scrapbook-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  background: #20130d;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0, 0, 0, 0.7);
+  border: 4px solid #3c2419;
+}
+
+/* Pliegue central del libro */
+.book-spine-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.album-page {
+  background: var(--parchment);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  background-size: 14px 14px;
+  border-radius: 12px;
+  padding: 26px 20px;
+  box-shadow: inset 0 0 20px rgba(180, 150, 110, 0.3), 0 4px 15px rgba(0,0,0,0.25);
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+}
+
+.left-page {
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.right-page {
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.page-header-stamp {
+  text-align: center;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgba(160, 130, 90, 0.3);
+}
+
+.scrapbook-stamp {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  color: var(--crimson);
+  font-weight: 700;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--crimson);
+  border-radius: 6px;
+  transform: rotate(-1deg);
+  background: rgba(132, 24, 36, 0.05);
+}
+
+.page-whisper {
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  color: #634f3b;
+  margin-top: 6px;
+}
+
+/* Grilla de Sobres (12 días por página) */
+.envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   DISEÑO FÍSICO DE CADA CASILLA / SOBRE
+   ========================================================================== */
+.advent-envelope {
+  position: relative;
+  background: #dfcbaf;
+  background: linear-gradient(145deg, #e8d7be 0%, #d4bf9f 100%);
+  border-radius: 10px;
+  aspect-ratio: 1 / 1.15;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid rgba(175, 145, 105, 0.4);
+  user-select: none;
+}
+
+.advent-envelope:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Pestaña triangular del sobre */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: #d6bfa0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease;
+  transform-origin: top center;
+  z-index: 2;
+}
+
+/* Sello de Lacre con el Número del Día */
+.envelope-seal {
+  position: relative;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a82020, #6c1212 85%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+}
+
+.envelope-tagline {
+  margin-top: 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5c4733;
+  text-align: center;
+  line-height: 1.15;
+  max-width: 90%;
+  z-index: 2;
+}
+
+.mini-game-icon {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+/* ESTADO: BLOQUEADO (Futuro) */
+.advent-envelope.locked {
+  filter: saturate(0.85);
+}
+
+.advent-envelope.locked .envelope-seal {
+  background: radial-gradient(circle at 35% 35%, #7e2424, #441111 85%);
+}
+
+.advent-envelope.locked .lock-badge {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.shake-animation {
+  animation: gentleShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes gentleShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); }
+  20%, 80% { transform: translate3d(2px, 0, 0) rotate(1deg); }
+  30%, 50%, 70% { transform: translate3d(-3px, 0, 0) rotate(-2deg); }
+  40%, 60% { transform: translate3d(3px, 0, 0) rotate(2deg); }
+}
+
+/* ESTADO: HOY (Disponible para abrir) */
+.advent-envelope.today {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 18px var(--gold-glow), 0 6px 14px rgba(0,0,0,0.18);
+  animation: pulseToday 2s infinite ease-in-out;
+}
+
+.advent-envelope.today .envelope-seal {
+  background: radial-gradient(circle at 35% 35%, #c59b27, #856108 85%);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+}
+
+.today-banner {
+  position: absolute;
+  top: -8px;
+  background: #c59b27;
+  color: #1a1a1a;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 5;
+  text-transform: uppercase;
+}
+
+@keyframes pulseToday {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); box-shadow: 0 0 24px rgba(212, 175, 55, 0.6); }
+  100% { transform: scale(1); }
+}
+
+/* ESTADO: ABIERTO / COMPLETADO */
+.advent-envelope.opened {
+  background: #f1e4d3;
+}
+
+.advent-envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-mini-polaroid {
+  position: absolute;
+  top: 14%;
+  width: 72%;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 4px;
+  padding: 4px 4px 10px 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transform: rotate(-3deg);
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.envelope-mini-polaroid img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.advent-envelope.opened .envelope-seal {
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 4;
+}
+
+/* DÍA 24 (Especial Nochebuena) */
+.advent-envelope.day-24 {
+  background: linear-gradient(145deg, #fcedc5 0%, #dfb768 100%);
+  border: 2px solid var(--gold-primary);
+}
+
+.advent-envelope.day-24 .envelope-seal {
+  width: 54px;
+  height: 54px;
+  font-size: 1.35rem;
+  background: radial-gradient(circle at 35% 35%, #e5c158, #977114);
+}
+
+/* Navegación móvil de páginas */
+.mobile-page-nav {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(18, 33, 24, 0.85);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.mobile-nav-btn {
+  background: var(--gold-primary);
+  color: #1a1a1a;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.mobile-page-text {
+  color: var(--gold-light);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MODALES (Juegos y Recompensas)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(7, 14, 10, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  animation: modalFadeIn 0.3s ease;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  position: relative;
+  background: var(--parchment);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 3px solid rgba(212, 175, 55, 0.5);
+  padding: 30px;
+  animation: cardSlideUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cardSlideUp {
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #8c7355;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  color: var(--crimson);
+}
+
+/* Cabecera del modal */
+.modal-header-scrapbook {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.stamp-pill {
+  display: inline-block;
+  background: rgba(132, 24, 36, 0.1);
+  color: var(--crimson);
+  border: 1px dashed var(--crimson);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.game-modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #2b1810;
+}
+
+.game-modal-subtitle {
+  font-size: 0.9rem;
+  color: #6d5843;
+  margin-top: 4px;
+}
+
+.game-body {
+  margin: 18px 0;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-footer {
+  text-align: center;
+  margin-top: 16px;
+  border-top: 1px dashed rgba(160, 130, 90, 0.3);
+  padding-top: 14px;
+}
+
+.game-status-msg {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--crimson);
+  min-height: 24px;
+}
+
+.secret-skip-link {
+  background: none;
+  border: none;
+  color: #9d856d;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.secret-skip-link:hover {
+  color: var(--crimson);
+}
+
+/* ==========================================================================
+   MINIJUEGOS (Puzzle, Crossword, Scratch, Memory, Wordle, Letter, Wheel)
+   ========================================================================== */
+
+/* 1. Puzzle Deslizable (Totalmente Responsivo) */
+.puzzle-board {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(75px, 26vw, 92px));
+  grid-template-rows: repeat(3, clamp(75px, 26vw, 92px));
+  gap: 5px;
+  background: #a68a68;
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+  max-width: 100%;
+}
+
+.puzzle-tile {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  color: rgba(255,255,255,0.8);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  transition: transform 0.15s ease;
+  touch-action: manipulation;
+}
+
+.puzzle-tile:hover {
+  filter: brightness(1.08);
+}
+
+.puzzle-tile.empty {
+  background: #735738 !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+  cursor: default;
+}
+
+/* 2. Crucigrama */
+.crossword-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.crossword-grid {
+  display: grid;
+  gap: 4px;
+  background: #c2ab8a;
+  padding: 8px;
+  border-radius: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cw-cell {
+  width: clamp(28px, 8vw, 38px);
+  height: clamp(28px, 8vw, 38px);
+  background: #fff;
+  border: 1px solid #9c8365;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.cw-cell.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.cw-number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 0.6rem;
+  color: #777;
+  pointer-events: none;
+}
+
+.cw-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  /* 16px evita que Safari en iPhone haga auto-zoom al enfocar */
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.cw-clues-list {
+  text-align: left;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255,255,255,0.6);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #4a3828;
+}
+
+.cw-clues-list li {
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+/* 3. Raspadito (Scratch-off) */
+.scratch-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.scratch-secret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff5eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--crimson);
+  line-height: 1.4;
+  border: 2px dashed #d4af37;
+}
+
+.scratch-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  /* Crucial para iPhone: evita scroll o zoom al raspar */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 4. Juego de Memoria */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 70px);
+  gap: 10px;
+}
+
+.memory-card {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  background: #9f7d4e;
+  border: 2px solid var(--gold-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+}
+
+.memory-card.flipped {
+  background: #fff;
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+  background: #d4edda;
+  border-color: #28a745;
+  cursor: default;
+}
+
+/* 5. Carta con Lacre para Romper */
+.wax-break-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.big-wax-seal {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #b52222, #6b0f0f);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold-light);
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.big-wax-seal:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+}
+
+/* 6. Ruleta Navideña */
+.wheel-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  z-index: 10;
+  font-size: 1.85rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+}
+
+.wheel-canvas {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 4s cubic-bezier(0.12, 0.85, 0.18, 1);
+}
+
+.wheel-result-banner {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(135deg, #fff9e6 0%, #f9ecc4 100%);
+  border: 2px solid var(--gold-primary);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
+  animation: cardSlideUp 0.35s ease;
+}
+
+.wheel-result-banner.hidden {
+  display: none;
+}
+
+.wheel-result-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--crimson);
+  text-transform: uppercase;
+}
+
+.wheel-result-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #2b1810;
+}
+
+.wheel-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spin-wheel-btn {
+  background: var(--crimson);
+  color: white;
+  border: none;
+  padding: 11px 26px;
+  border-radius: 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.spin-wheel-btn:hover:not(:disabled) {
+  background: var(--crimson-light);
+  transform: translateY(-1px);
+}
+
+.spin-wheel-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.spin-wheel-btn.secondary-spin {
+  background: #ede3d3;
+  color: #4a3828;
+  border: 1px solid #d4c2aa;
+  box-shadow: none;
+}
+
+.primary-btn.hidden {
+  display: none;
+}
+
+.wheel-legend-grid {
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.wheel-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #e2d5c3;
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.wheel-legend-item.winner {
+  background: #fff8db;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
+  transform: scale(1.03);
+}
+
+.wheel-legend-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.wheel-legend-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #362519;
+  line-height: 1.25;
+}
+
+@media (max-width: 440px) {
+  .wheel-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 7. Wordle de Pareja */
+.wordle-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 6px;
+}
+
+.wordle-cell {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #b8a287;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-family: 'Cinzel', serif;
+  text-transform: uppercase;
+}
+
+.wordle-cell.correct {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+.wordle-cell.present {
+  background: #f57f17;
+  color: white;
+  border-color: #f57f17;
+}
+
+.wordle-cell.absent {
+  background: #757575;
+  color: white;
+  border-color: #757575;
+}
+
+/* 8. Trivia */
+.trivia-box {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trivia-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3b281b;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.trivia-option-btn {
+  background: #fff;
+  border: 2px solid #cfb89c;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: 'Montserrat', sans-serif;
+  color: #2c2017;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.trivia-option-btn:hover {
+  background: #faf4ec;
+  border-color: var(--gold-primary);
+  transform: translateX(4px);
+}
+
+.trivia-option-btn.correct {
+  background: #e8f5e9;
+  border-color: #388e3c;
+  color: #1b5e20;
+  font-weight: bold;
+}
+
+.trivia-option-btn.wrong {
+  background: #ffebee;
+  border-color: #d32f2f;
+  color: #b71c1c;
+}
+
+/* ==========================================================================
+   MODAL DE RECOMPENSA (Polaroid & Multimedia)
+   ========================================================================== */
+.reward-card {
+  max-width: 560px;
+  background: var(--parchment);
+  border: 3px solid var(--gold-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 26px;
+}
+
+/* Polaroid Realista */
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #ffffff;
+  padding: 14px 14px 28px 14px;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+  margin-bottom: 24px;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.polaroid-pin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  z-index: 10;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.polaroid-photo-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fdfaf5;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+.polaroid-caption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.handwritten-quote {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  color: #2b1f17;
+  line-height: 1.25;
+}
+
+.polaroid-date {
+  font-size: 0.72rem;
+  color: #8c7355;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Área de Detalles de la Recompensa */
+.reward-details-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.reward-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--crimson);
+}
+
+.reward-text-note {
+  font-size: 0.95rem;
+  color: #4b382a;
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+/* Carta Scroll */
+.letter-scroll-box {
+  width: 100%;
+  background: #fff9f0;
+  border: 1px solid #e0ceb5;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+  text-align: left;
+}
+
+.letter-scroll-box.hidden {
+  display: none;
+}
+
+.letter-text {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  color: #2b1d14;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+/* Reproductor de Audio Navideño Personalizado */
+.custom-audio-player {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(135deg, #2b4534 0%, #172a1e 100%);
+  border: 1px solid var(--gold-primary);
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+.custom-audio-player.hidden {
+  display: none;
+}
+
+.audio-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.audio-icon {
+  font-size: 1.4rem;
+}
+
+.audio-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.audio-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.audio-time {
+  font-size: 0.72rem;
+  color: #9cbca8;
+}
+
+.audio-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.play-audio-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  color: #1a1a1a;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.play-audio-btn:hover {
+  transform: scale(1.08);
+}
+
+.audio-scrubber-track {
+  flex-grow: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.audio-scrubber-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--gold-light);
+  border-radius: 6px;
+}
+
+/* Reproductor de Video */
+.video-container {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+.video-container.hidden {
+  display: none;
+}
+
+.reward-video {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+  background: #000;
+  border-radius: 3px;
+}
+
+.reward-video.hidden,
+.polaroid-img.hidden,
+.secondary-btn.hidden {
+  display: none;
+}
+
+/* Cupón de Amor */
+.couple-coupon {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 2px dashed var(--crimson);
+  border-radius: 12px;
+  padding: 16px 24px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.couple-coupon.hidden {
+  display: none;
+}
+
+.coupon-badge {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--crimson);
+  font-weight: 800;
+  border: 1px solid var(--crimson);
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.coupon-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: #2b1810;
+  margin-bottom: 4px;
+}
+
+.coupon-details {
+  font-size: 0.85rem;
+  color: #634f3b;
+  margin-bottom: 12px;
+}
+
+.coupon-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f0e2d3;
+  padding-top: 10px;
+}
+
+.coupon-code {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #8c7355;
+}
+
+.claim-coupon-btn {
+  background: var(--crimson);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.claim-coupon-btn:hover {
+  background: var(--crimson-light);
+}
+
+.claim-coupon-btn.claimed {
+  background: #28a745;
+  cursor: default;
+}
+
+/* Botones de acción del modal de recompensa */
+.reward-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.primary-btn {
+  background: var(--crimson);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.primary-btn:hover {
+  background: var(--crimson-light);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: #ede3d3;
+  color: #4a3828;
+  border: 1px solid #d4c2aa;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+  background: #e0d2bf;
+}
+
+/* ==========================================================================
+   TOAST ALERT (Anti-trampa / Mensajes)
+   ========================================================================== */
+.toast-alert {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e3326;
+  border: 1px solid var(--gold-primary);
+  border-radius: 30px;
+  padding: 12px 24px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 2000;
+  animation: toastPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-alert.hidden {
+  display: none;
+}
+
+@keyframes toastPop {
+  from { transform: translate(-50%, 20px) scale(0.9); opacity: 0; }
+  to { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+.toast-icon {
+  font-size: 1.5rem;
+}
+
+.toast-body h5 {
+  font-size: 0.9rem;
+  color: var(--gold-light);
+}
+
+.toast-body p {
+  font-size: 0.8rem;
+  color: #ddd;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Móviles & Tablets)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .scrapbook-spread {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 0;
+  }
+
+  .book-spine-crease {
+    display: none;
+  }
+
+  .album-page.hidden-mobile {
+    display: none;
+  }
+
+  .mobile-page-nav {
+    display: flex;
+  }
+
+  .page-switcher {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bar {
+    padding: max(12px, env(safe-area-inset-top, 12px)) 14px 10px 14px;
+  }
+
+  .brand-names {
+    font-size: 0.95rem;
+  }
+
+  .action-btn .btn-text {
+    display: none;
+  }
+
+  .action-btn {
+    padding: 8px 10px;
+  }
+
+  .album-viewport {
+    padding: 14px 10px max(40px, env(safe-area-inset-bottom, 40px)) 10px;
+  }
+
+  .album-book-3d {
+    min-height: 500px;
+  }
+
+  .book-cover {
+    min-height: 500px;
+    padding: 24px 16px;
+  }
+
+  .cover-title {
+    font-size: 1.5rem;
+  }
+
+  .cover-couple {
+    font-size: 2.1rem;
+  }
+
+  .album-page {
+    padding: 16px 12px;
+    min-height: auto;
+  }
+
+  .envelopes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .modal-card {
+    padding: 22px 14px max(24px, env(safe-area-inset-bottom, 24px)) 14px;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .polaroid-frame {
+    padding: 10px 10px 22px 10px;
+  }
+
+  .handwritten-quote {
+    font-size: 1.3rem;
+  }
+
+  .mobile-page-nav {
+    margin-bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  }
+}
+
+/* ==========================================================================
+   BANNER DE INSTALACIÓN EN IPHONE (PWA)
+   ========================================================================== */
+.ios-install-banner {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  left: 14px;
+  right: 14px;
+  max-width: 480px;
+  margin: 0 auto;
+  background: rgba(18, 33, 24, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 15px rgba(212, 175, 55, 0.25);
+  z-index: 9999;
+  animation: bannerSlideUp 0.4s ease;
+}
+
+.ios-install-banner.hidden {
+  display: none;
+}
+
+@keyframes bannerSlideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ios-banner-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.ios-banner-text {
+  flex-grow: 1;
+}
+
+.ios-banner-text h6 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 0.88rem;
+  margin-bottom: 2px;
+}
+
+.ios-banner-text p {
+  font-size: 0.76rem;
+  color: #e2e8e4;
+  line-height: 1.3;
+}
+
+.ios-share-symbol {
+  display: inline-block;
+  padding: 0 3px;
+  font-size: 0.9rem;
+  color: #5ac8fa;
+  font-weight: bold;
+}

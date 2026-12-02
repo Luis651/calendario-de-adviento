@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Álbum de Adviento Navideño ✨</title>
+
+  <!-- PWA & Soporte para iOS (iPhone / iPad) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Adviento ❤️">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f1c15">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@600;700;800&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="holiday-theme">
+
+  <!-- Canvas para copos de nieve suaves -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Guirnalda de luces navideñas parpadeantes -->
+  <div class="fairy-lights-wire" aria-hidden="true">
+    <div class="light light-gold"></div>
+    <div class="light light-red"></div>
+    <div class="light light-green"></div>
+    <div class="light light-blue"></div>
+    <div class="light light-gold"></div>
+    <div class="light light-red"></div>
+    <div class="light light-green"></div>
+    <div class="light light-blue"></div>
+    <div class="light light-gold"></div>
+    <div class="light light-red"></div>
+    <div class="light light-green"></div>
+    <div class="light light-gold"></div>
+  </div>
+
+  <!-- Barra Superior de Controles -->
+  <header class="top-bar">
+    <div class="brand-names" id="secretDevTrigger">
+      <span class="ornament">✦</span>
+      <span id="headerCoupleNames">Luis & Karla</span>
+      <span class="ornament">✦</span>
+    </div>
+    <div class="top-actions">
+      <!-- Botón de música ambiental -->
+      <button id="musicToggleBtn" class="action-btn" title="Música ambiental" aria-label="Reproducir música navideña">
+        <span class="btn-icon">🎵</span>
+        <span class="btn-text">Música</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Panel secreto de Modo Creador (se activa con 5 toques rápidos en "Luis & Karla") -->
+  <aside id="devPanel" class="dev-panel hidden">
+    <div class="dev-panel-content">
+      <div class="dev-header">
+        <h4>🛠️ Modo Creador (Pruebas)</h4>
+        <button id="closeDevPanelBtn" class="close-tiny-btn">&times;</button>
+      </div>
+      <p class="dev-hint">Panel secreto: te permite probar cualquier día sin esperar la fecha real.</p>
+      <div class="dev-controls">
+        <label>
+          <input type="checkbox" id="unlockAllCheckbox">
+          <span>Desbloquear todos los 24 días</span>
+        </label>
+        <div class="dev-date-sim">
+          <label for="simulatedDateInput">Simular fecha de diciembre:</label>
+          <div class="dev-input-group">
+            <span>Diciembre</span>
+            <input type="number" id="simulatedDateInput" min="1" max="24" value="1">
+            <button id="applyDateBtn" class="mini-btn">Fijar Día</button>
+          </div>
+        </div>
+        <div class="dev-actions" style="display:flex; flex-direction:column; gap:8px;">
+          <button id="restoreRealDateBtn" class="mini-btn" style="width:100%;">📅 Restaurar fecha real de hoy</button>
+          <button id="resetProgressBtn" class="mini-btn danger-btn">Reiniciar progreso guardado</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenedor Principal del Álbum -->
+  <main class="album-viewport">
+
+    <!-- 1. VISTA PORTADA DEL ÁLBUM -->
+    <section id="albumCoverSection" class="album-cover-wrapper">
+      <div class="album-book-3d">
+        <div class="book-cover" id="interactiveCover">
+          <div class="cover-texture"></div>
+          <div class="cover-gold-border"></div>
+
+          <!-- Lazo y cinta navideña -->
+          <div class="ribbon-vertical"></div>
+          <div class="ribbon-horizontal"></div>
+
+          <div class="cover-content">
+            <div class="cover-pine-decor">🎄 ❄️ 🎄</div>
+            <h1 class="cover-title">Nuestro Álbum de Adviento</h1>
+            <p class="cover-couple" id="coverCoupleNames">Luis & Karla</p>
+            <div class="cover-wax-badge">
+              <div class="seal-inner">
+                <span>2026</span>
+              </div>
+            </div>
+            <p class="cover-subtitle">24 días, 24 recuerdos y un amor que crece en cada fecha</p>
+            <button id="openAlbumBtn" class="open-book-btn">
+              <span class="btn-glow"></span>
+              <span class="btn-text">✨ Abrir Nuestro Álbum ✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VISTA PÁGINAS INTERIORES DEL ÁLBUM (24 DÍAS) -->
+    <section id="albumPagesSection" class="album-pages-wrapper hidden">
+      
+      <!-- Barra de progreso e información -->
+      <div class="scrapbook-info-header">
+        <button id="backToCoverBtn" class="text-link-btn">← Cerrar Álbum</button>
+        <div class="progress-pill">
+          <span class="star-icon">⭐️</span>
+          <span id="unlockedCounter">0</span> de 24 recuerdos abiertos
+          <div class="mini-progress-track">
+            <div class="mini-progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+        <div class="page-switcher">
+          <button id="prevPageBtn" class="page-turn-btn" title="Días 1 a 12">Pág. 1-12</button>
+          <span class="page-divider">|</span>
+          <button id="nextPageBtn" class="page-turn-btn" title="Días 13 a 24">Pág. 13-24</button>
+        </div>
+      </div>
+
+      <!-- El Libro Abierto (Scrapbook spread) -->
+      <div class="scrapbook-spread">
+        <div class="book-spine-crease"></div>
+
+        <!-- PÁGINA 1: Días 1 a 12 -->
+        <div class="album-page left-page" id="pageOne">
+          <div class="page-header-stamp">
+            <span class="scrapbook-stamp">✦ Parte I: El Camino a Navidad ✦</span>
+            <p class="page-whisper">"Cada día a tu lado es mi fecha favorita"</p>
+          </div>
+          <div class="envelopes-grid" id="gridPageOne">
+            <!-- Días 1 a 12 generados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- PÁGINA 2: Días 13 a 24 -->
+        <div class="album-page right-page" id="pageTwo">
+          <div class="page-header-stamp">
+            <span class="scrapbook-stamp">✦ Parte II: Víspera & Nochebuena ✦</span>
+            <p class="page-whisper">"Tú eres mi milagro de diciembre"</p>
+          </div>
+          <div class="envelopes-grid" id="gridPageTwo">
+            <!-- Días 13 a 24 generados dinámicamente -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controles móviles para cambiar de página -->
+      <div class="mobile-page-nav">
+        <button id="mobilePrevBtn" class="mobile-nav-btn">◀ Días 1 a 12</button>
+        <span id="mobilePageIndicator" class="mobile-page-text">Página 1 de 2</span>
+        <button id="mobileNextBtn" class="mobile-nav-btn">Días 13 a 24 ▶</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL DEL MINIJUEGO ================= -->
+  <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card game-card">
+      <button class="modal-close-btn" id="closeGameBtn" aria-label="Cerrar">&times;</button>
+      
+      <div class="modal-header-scrapbook">
+        <div class="stamp-pill" id="gameDayBadge">Día 1</div>
+        <h2 class="game-modal-title" id="gameModalTitle">Título del Reto</h2>
+        <p class="game-modal-subtitle" id="gameModalSubtitle">Completa este juego para desbloquear tu recuerdo</p>
+      </div>
+
+      <div class="game-body" id="gameContainer">
+        <!-- El juego específico se inyecta aquí dinámicamente -->
+      </div>
+
+      <div class="game-footer">
+        <p class="game-status-msg" id="gameStatusMsg"></p>
+        <button id="skipGameBtn" class="secret-skip-link" title="Saltar minijuego">¿Deseas ver la recompensa directamente?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE RECOMPENSA (POLAROID & MULTIMEDIA) ================= -->
+  <div id="rewardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card reward-card">
+      <button class="modal-close-btn" id="closeRewardBtn" aria-label="Cerrar">&times;</button>
+
+      <!-- Tarjeta estilo Polaroid Real -->
+      <div class="polaroid-frame" id="polaroidFrame">
+        <div class="polaroid-pin">📌</div>
+        <div class="polaroid-photo-wrapper" id="rewardPhotoWrapper">
+          <img id="rewardPhotoImg" src="" alt="Recuerdo de amor" class="polaroid-img">
+          <video id="polaroidVideoEl" controls playsinline preload="metadata" class="reward-video hidden"></video>
+        </div>
+        <div class="polaroid-caption">
+          <p id="rewardQuote" class="handwritten-quote">"Nuestra historia día a día..."</p>
+          <span id="rewardDateStamp" class="polaroid-date">Diciembre 2026</span>
+        </div>
+      </div>
+
+      <!-- Contenido Multimedia & Detalles -->
+      <div class="reward-details-area">
+        <h3 id="rewardHeading" class="reward-title">✨ ¡Recuerdo Desbloqueado! ✨</h3>
+        <p id="rewardNote" class="reward-text-note"></p>
+
+        <!-- Carta larga especial (si aplica) -->
+        <div id="rewardLetterBox" class="letter-scroll-box hidden">
+          <pre id="rewardLetterText" class="letter-text"></pre>
+        </div>
+
+        <!-- Reproductor de Audio Navideño / Romántico -->
+        <div id="rewardAudioPlayer" class="custom-audio-player hidden">
+          <div class="audio-header">
+            <span class="audio-icon">🎙️</span>
+            <div class="audio-info">
+              <span class="audio-title" id="rewardAudioTitle">Nota de voz</span>
+              <span class="audio-time" id="audioTimeLabel">0:00 / 0:00</span>
+            </div>
+          </div>
+          <div class="audio-controls-row">
+            <button id="audioPlayPauseBtn" class="play-audio-btn" aria-label="Reproducir">▶</button>
+            <div class="audio-scrubber-track" id="audioScrubberTrack">
+              <div class="audio-scrubber-progress" id="audioProgressFill"></div>
+            </div>
+          </div>
+          <audio id="hiddenAudioEl" preload="none"></audio>
+        </div>
+
+        <!-- Reproductor de Video (si aplica) -->
+        <div id="rewardVideoBox" class="video-container hidden">
+          <video id="rewardVideoEl" controls playsinline class="reward-video"></video>
+        </div>
+
+        <!-- Cupón de Pareja Recortable (si aplica) -->
+        <div id="rewardCouponBox" class="couple-coupon hidden">
+          <div class="coupon-cutout-left"></div>
+          <div class="coupon-cutout-right"></div>
+          <div class="coupon-inner">
+            <span class="coupon-badge">VALE OFICIAL DE AMOR</span>
+            <h4 id="couponTitle" class="coupon-title">Vale por un café</h4>
+            <p id="couponDetails" class="coupon-details">Válido cuando tú quieras.</p>
+            <div class="coupon-footer">
+              <span id="couponCode" class="coupon-code">COD-2026</span>
+              <button id="claimCouponBtn" class="claim-coupon-btn">❤️ Canjear Cupón</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reward-actions">
+          <button id="replayGameBtn" class="secondary-btn">🔄 Volver a jugar</button>
+          <button id="keepBrowsingBtn" class="primary-btn">Continuar en el Álbum</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dialog / Toast para Alertas de Anti-Trampa ("Sin hacer trampas") -->
+  <div id="toastAlert" class="toast-alert hidden">
+    <div class="toast-icon">❄️</div>
+    <div class="toast-body">
+      <h5 id="toastTitle">¡Aún no es momento!</h5>
+      <p id="toastMessage">Este recuerdo se abrirá el día correspondiente.</p>
+    </div>
+  </div>
+
+  <!-- Banner para Instalar en iPhone (PWA) -->
+  <div id="iosInstallBanner" class="ios-install-banner hidden">
+    <div class="ios-banner-icon">📲</div>
+    <div class="ios-banner-text">
+      <h6>Instala como App en tu iPhone</h6>
+      <p>Toca el botón <strong>Compartir <span class="ios-share-symbol">⎋</span></strong> abajo y elige <strong>"Añadir a pantalla de inicio ⊞"</strong> para verlo a pantalla completa.</p>
+    </div>
+    <button id="closeIosBannerBtn" class="close-tiny-btn" aria-label="Cerrar">&times;</button>
+  </div>
+
+  <!-- Audio de fondo navideño -->
+  <audio id="ambientAudio" loop preload="none"></audio>
+
+  <!-- Efecto de Confeti con Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="daysData.js?v=4"></script>
+  <script src="games.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
