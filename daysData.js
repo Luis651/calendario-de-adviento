@@ -182,17 +182,17 @@ tu prima Angela.
     },
     {
       day: 9,
-      title: "Día 9: Video Sorpresa 🎬",
-      subtitle: "Un momento especial en video para ti",
+      title: "Día 9: Video de Marso 🎬",
+      subtitle: "Un video sorpresa de parte de Marso para ti",
       gameType: "video",
       gameData: {},
       reward: {
         type: "video",
         photoUrl: "assets/images/foto-09.jpg",
-        quote: "Cada momento contigo es un tesoro que guardo para siempre, Rokyy.",
+        quote: "Un mensaje muy especial en video de parte de Marso ❤️",
         videoUrl: "assets/video/video-dia-9.mp4",
-        videoTitle: "Video especial para Rokyy 🎥",
-        note: "Dale play y disfruta este recuerdo especial ✨"
+        videoTitle: "🎬 Video sorpresa de Marso",
+        note: "Dale play y sube el volumen para ver este mensaje con mucho cariño de parte de Marso ✨"
       }
     },
     {
