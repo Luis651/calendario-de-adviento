@@ -280,24 +280,27 @@ tu prima Angela.
     },
     {
       day: 15,
-      title: "Día 15: Mensaje en la Botella de Nieve",
-      subtitle: "Rompe el sello para leer este mensaje con mucho amor",
+      title: "Día 15: Carta de tu Prima Alondra",
+      subtitle: "Rompe el sello para leer este mensaje tan especial",
       gameType: "letter",
       gameData: {
         sealColor: "#2d6a4f",
-        envelopeTitle: "Una confesión para Rokyy a mitad de diciembre"
+        envelopeTitle: "De tu prima Alondra • Con todo su orgullo y amor"
       },
       reward: {
         type: "letter",
-        photoUrl: "assets/images/foto-24.jpg",
-        letterContent: `Rokyy,
+        photoUrl: "assets/images/carta-alondra.jpg",
+        letterContent: `Te amo y estoy muy orgullosa de ti, de lo fuerte y valiente que eres. Tu incansable lucha te llevará a tener muchísimo éxito en la vida.
 
-Faltan solo 9 días para Nochebuena. Si pudiera pedirle un deseo a la Navidad, simplemente le pediría que todos los años que vienen sean a tu lado.
+Sigue conservando ese carisma y esa elocuencia que te caracterizan; estoy segura de que te harán llegar muy lejos. Me llena de orgullo ver la mujer que eres y la excelencia profesional que estás alcanzando, mamita.
 
-Amo cómo nos entendemos con una sola mirada, nuestras bromas y cómo cuidamos el uno del otro desde aquel 25 de julio.
+Hay alguien que estoy segura de que está aún más orgullosa que yo: mi abuela Olga. Que Dios y ella sigan guiando tu camino y rodeándote de gente maravillosa.
 
-Eres mi persona favorita en todo el planeta.`,
-        quote: "En cada latido hay un pedacito tuyo, Rokyy."
+Te amo muchísimo, mi Karlita bella. ❤️
+
+— Tu prima Alondra`,
+        quote: "Te amo y estoy muy orgullosa de ti, mi Karlita bella.",
+        note: "Un mensaje lleno de orgullo, bendiciones y amor de parte de tu prima Alondra."
       }
     },
     {
