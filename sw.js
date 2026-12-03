@@ -2,14 +2,14 @@
 // sw.js - Service Worker para PWA del Calendario de Adviento (GitHub Pages + iOS)
 // ==========================================================================
 
-const CACHE_NAME = 'adviento-pwa-v7';
+const CACHE_NAME = 'adviento-pwa-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css?v=5',
   './app.js?v=4',
   './games.js?v=4',
-  './daysData.js?v=7',
+  './daysData.js?v=10',
   './manifest.json',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',

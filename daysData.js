@@ -61,18 +61,20 @@ Te amo muchísimo, Rokyy. ❤️`
     },
     {
       day: 3,
-      title: "Día 3: Raspadito de la Suerte",
-      subtitle: "Raspa la lámina dorada para descubrir tu sorpresa",
+      title: "Día 3: Sorpresa de tu Mamá 🎬",
+      subtitle: "Raspa la lámina dorada para descubrir un mensaje muy especial",
       gameType: "scratch",
       gameData: {
         coverColor: "#C5A059",
-        secretText: "¡Te ganaste una noche de películas y mimos con tu Rokyy! 🍿🎬"
+        secretText: "¡Tienes un video lleno de amor de parte de tu mamá! ❤️🎬"
       },
       reward: {
-        type: "photo_quote",
-        photoUrl: "assets/images/foto-03.jpg",
-        quote: "La verdadera suerte no fue ganar la lotería, fue encontrarte a ti.",
-        note: "Tú eliges la película, la comida y los abrazos de hoy, Rokyy."
+        type: "video",
+        photoUrl: "assets/images/foto-20.jpg",
+        quote: "El amor de una mamá es la bendición más grande de la vida. ❤️",
+        videoUrl: "assets/video/video-dia-3.mp4",
+        videoTitle: "🎬 Video sorpresa de parte de tu mamá",
+        note: "Dale play y sube el volumen para ver este hermoso mensaje de tu mamá ✨"
       }
     },
     {
@@ -197,19 +199,21 @@ tu prima Angela.
     },
     {
       day: 10,
-      title: "Día 10: Rompecabezas de Luces",
-      subtitle: "Arma esta postal navideña para Rokyy",
+      title: "Día 10: Sorpresa de tu Hermano Emma 🎙️",
+      subtitle: "Arma esta foto para escuchar un mensaje de tu hermano Emma",
       gameType: "puzzle",
       gameData: {
         gridSize: 3,
-        photoUrl: "assets/images/foto-10.jpg",
-        hint: "Ordena los cuadros para ver la postal"
+        photoUrl: "assets/images/foto-emma.jpg",
+        hint: "Ordena las piezas para desbloquear el audio de Emma"
       },
       reward: {
-        type: "photo_quote",
-        photoUrl: "assets/images/foto-10.jpg",
-        quote: "Tú eres la luz que adorna todos mis días, Rokyy.",
-        note: "Cada sonrisa tuya ilumina mi vida mucho más que todas las luces de diciembre."
+        type: "audio",
+        photoUrl: "assets/images/foto-emma.jpg",
+        quote: "Aunque a veces moleste, siempre te quiero, hermana. ❤️",
+        audioUrl: "assets/audio/audio-dia-10-emma.m4a",
+        audioTitle: "Mensaje de voz de tu hermano Emma 🎙️",
+        note: "Dale play y sube el volumen para escuchar este mensaje de parte de tu hermano Emma 😂❤️"
       }
     },
     {
@@ -395,7 +399,7 @@ Te amo muchísimo, mi Karlita bella. ❤️
       },
       reward: {
         type: "photo_quote",
-        photoUrl: "assets/images/foto-20.jpg",
+        photoUrl: "assets/images/foto-03.jpg",
         quote: "Nuestra historia es mi libro favorito, Rokyy.",
         note: "¡Y cada página a tu lado vale la pena vivirla mil veces!"
       }
